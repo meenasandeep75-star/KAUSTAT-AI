@@ -1,1 +1,1 @@
-KAUSTAT AI
+kaustar-ai
