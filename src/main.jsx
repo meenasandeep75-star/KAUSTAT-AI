@@ -125,20 +125,47 @@ function App() {
           />
 
           <button
-            onClick={() => alert(
-              "AI API connection will be configured in the next step."
-            )}
-            style={{
-              background: "#1769e0",
-              color: "white",
-              padding: "14px 28px",
-              border: 0,
-              borderRadius: 9,
-              marginTop: 12,
-              fontSize: 16
-            }}>
-            Send Message ➤
-          </button>
+  onClick={async () => {
+    if (!message.trim()) {
+      alert("कृपया अपना सवाल लिखें");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        "https://kaustat-ai.onrender.com/api/chat",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message })
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.success) {
+        alert(data.reply);
+      } else {
+        alert(data.error || "AI Error");
+      }
+    } catch (error) {
+      alert("Server connection failed");
+    }
+  }}
+  style={{
+    background: "#1769e0",
+    color: "white",
+    padding: "14px 28px",
+    border: 0,
+    borderRadius: 9,
+    marginTop: 12,
+    fontSize: 16
+  }}
+>
+  Send Message ➤
+</button>
         </section>
 
         <h2 style={{marginTop: 40}}>
