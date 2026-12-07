@@ -146,7 +146,7 @@ const [reply, setReply] = useState("");
       const data = await response.json();
 
       if (data.success) {
-        alert(data.reply);
+      setReply(data.reply);  
       } else {
         alert(data.error || "AI Error");
       }
@@ -166,7 +166,19 @@ const [reply, setReply] = useState("");
 >
   Send Message ➤
 </button>
-        </section>
+  {reply && (
+  <div style={{
+    marginTop: 20,
+    padding: 18,
+    background: "#e8f5e9",
+    borderRadius: 12,
+    whiteSpace: "pre-wrap",
+    lineHeight: 1.7
+  }}>
+    <h3>🤖 KAUSTAR AI का जवाब</h3>
+    {reply}
+  </div>
+)}      </section>
 
         <h2 style={{marginTop: 40}}>
           {hindi ? "KAUSTAR की सुविधाएँ" : "KAUSTAR Features"}
