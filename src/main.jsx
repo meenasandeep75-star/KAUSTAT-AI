@@ -193,7 +193,17 @@ function App() {
               </p>
 
               <button
-                onClick={() => alert(item[1] + " will be configured soon.")}
+                onClick={() => {
+  if (item[1] === "Banking Assistant") {
+    setMessage("मैं एक सहकारी बैंक के लिए Banking Assistant की सहायता चाहता हूँ। कृपया मेरे अगले प्रश्न का बैंकिंग-केंद्रित उत्तर दें।");
+    document.querySelector("textarea")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  } else {
+    alert(item[1] + " will be configured soon.");
+  }
+}}
                 style={{
                   background: "#101b35",
                   color: "white",
