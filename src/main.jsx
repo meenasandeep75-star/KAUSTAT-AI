@@ -52,7 +52,12 @@ const [reply, setReply] = useState("");
             🌐 {language}
           </button>
 
-          <button style={buttonStyle}>
+          <button
+  onClick={() => alert("Login button working")}
+  style={buttonStyle}
+>
+  Login
+</button>
             Login
           </button>
         </div>
