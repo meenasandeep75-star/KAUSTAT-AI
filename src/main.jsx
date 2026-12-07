@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 function App() {
   const [language, setLanguage] = useState("हिंदी");
   const [message, setMessage] = useState("");
-
+const [reply, setReply] = useState("");
   const hindi = language === "हिंदी";
 
   const features = [
