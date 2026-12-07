@@ -206,7 +206,14 @@ const [reply, setReply] = useState("");
 
               <button
                 onClick={() => {
-  if (item[1] === "Banking Assistant") {
+  if (item[1] === "AI Assistant") {
+  setMessage("नमस्ते KAUSTAR AI, मेरी सहायता करें।");
+  document.querySelector("textarea")?.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+} else if (item[1] === "Banking Assistant") {
+    
     setMessage("मैं एक सहकारी बैंक के लिए Banking Assistant की सहायता चाहता हूँ। कृपया मेरे अगले प्रश्न का बैंकिंग-केंद्रित उत्तर दें।");
     document.querySelector("textarea")?.scrollIntoView({
       behavior: "smooth",
